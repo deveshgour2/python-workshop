@@ -1,0 +1,61 @@
+<html>
+
+<head>
+    <script>
+        function validation() {
+            var firstname, reg1, mobile, reg2, password, reg3, email, reg4;
+            firstname = document.getElementById("firstname").value;
+            email = document.getElementById("email").value;
+            mobile = document.getElementById("mobile").value;
+            password = document.getElementById("password").value;
+            
+            reg1 = /^[a-zA-Z]+$/
+            reg2 = /^[6-9]\d{9}$/;
+            reg3 = /^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{6,16}$/;
+            reg4 = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+            if (firstname.length == 0) {
+                alert("Please enter your first name");
+            }
+            else if (!reg1.test(firstname)) {
+                alert("enter only characters");
+
+            }
+            else if (mobile.length == 0) {
+                alert("enter your mobile number");
+            }
+            else if (!reg2.test(mobile)) {
+                alert("enter valid mobile number");
+            }
+            else if(password.length == 0){
+                alert("enter your password");
+            }
+            else if(!reg3.test(password)){
+                alert("enter valid password");
+            }
+            else if(email.length == 0){
+                alert("enter your email");
+            }
+            else if(!reg4.test(email)){
+                alert("enter valid email");
+            }
+            else{
+                alert("form submitted successfully");
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    first name <input type="text" id="firstname">
+    <br>
+    email <input type="email" id="email">
+    <br>
+    password <input type="password" id="password">
+    <br>
+    mobile number <input type="text" id="mobile">
+    <br>
+    <input type="button" value="click here" onclick="validation()">
+</body>
+
+</html>
